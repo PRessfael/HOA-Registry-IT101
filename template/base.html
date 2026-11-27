@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}HOA Registry{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="app-shell">
+    <aside class="sidebar">
+        <a class="brand-lockup" href="{% url 'dashboard' %}">
+            <span class="brand-mark">H</span>
+            <span class="brand-copy">
+                <strong>HOA Registry</strong>
+                <small>OFFICER PORTAL</small>
+            </span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="side-nav" aria-label="Main navigation">
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+                <span class="nav-icon">D</span> Dashboard
+            </a>
+            <a href="{% url 'members:list' %}" class="{% if request.resolver_match.app_name == 'members' %}is-active{% endif %}">
+                <span class="nav-icon">M</span> Members
+            </a>
+            <a href="{% url 'properties:list' %}" class="{% if request.resolver_match.app_name == 'properties' %}is-active{% endif %}">
+                <span class="nav-icon">P</span> Properties
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-summary">
+                <span class="user-avatar">{{ request.user.username|slice:":1"|upper }}</span>
+                <span class="user-copy">
+                    <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+                    <small>Officer</small>
+                </span>
+            </div>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="logout-button" type="submit">Sign out</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <span>Community management</span>
+            <span class="topbar-account">{{ request.user.get_full_name|default:request.user.username }}</span>
+        </header>
+        <div class="page-content">
+            {% if messages %}
+                <div class="message-stack" aria-live="polite">
+                    {% for message in messages %}
+                        <div class="alert {{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>

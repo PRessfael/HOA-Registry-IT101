@@ -1,0 +1,11 @@
+If error na dili maka run og script
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned)
+
+Pang virtual envornment (need ni first)
+.\.venv\Scripts\Activate.ps1
+
+Run the server
+python manage.py runserver
+
+templates - diri located ang mga template sa HTML
+static - diri located ang cs, js og images

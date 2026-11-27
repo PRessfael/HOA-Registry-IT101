@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Member profile | HOA Registry{% endblock %}
+
+{% block content %}
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">MEMBER PROFILE · MEM-{{ member.pk|stringformat:"05d" }}</p>
+            <h1>{{ member.first_name }} {% if member.middle_name %}{{ member.middle_name }} {% endif %}{{ member.last_name }}{% if member.suffix %} {{ member.suffix }}{% endif %}</h1>
+            <p class="muted">Member details and record history.</p>
+        </div>
+        <div class="heading-actions">
+            <a href="{% url 'members:list' %}" class="button button-quiet">All members</a>
+            <a href="{% url 'members:update' member.pk %}" class="button button-primary">Edit member</a>
+        </div>
+    </header>
+
+    <section class="panel detail-panel">
+        <div class="panel-heading">
+            <div><h2>Contact information</h2><p class="muted">Personal and membership details.</p></div>
+            <span class="status-pill {{ member.status|lower }}">{{ member.get_status_display }}</span>
+        </div>
+        <dl class="detail-grid">
+            <div><dt>Member ID</dt><dd>MEM-{{ member.pk|stringformat:"05d" }}</dd></div>
+            <div><dt>Contact number</dt><dd>{{ member.contact_number|default:"Not provided" }}</dd></div>
+            <div><dt>Email address</dt><dd>{{ member.email|default:"Not provided" }}</dd></div>
+            <div class="detail-wide"><dt>Residential address</dt><dd>{{ member.address|default:"Not provided"|linebreaksbr }}</dd></div>
+            <div><dt>Added</dt><dd>{{ member.created_at|date:"M j, Y" }}</dd></div>
+            <div><dt>Last updated</dt><dd>{{ member.updated_at|date:"M j, Y" }}</dd></div>
+        </dl>
+    </section>
+{% endblock %}
