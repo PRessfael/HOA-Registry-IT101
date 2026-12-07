@@ -1,50 +1,84 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Officer sign in | HOA Registry</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-<body class="login-page">
-    <main class="login-layout">
-        <section class="login-intro">
-            <a class="brand-lockup login-brand" href="{% url 'login' %}">
-                <span class="brand-mark">H</span>
-                <span class="brand-copy"><strong>HOA Registry</strong><small>COMMUNITY MANAGEMENT</small></span>
-            </a>
-            <p class="eyebrow">OFFICER PORTAL</p>
-            <h1>Good records build a stronger community.</h1>
-            <p>Manage member details, property records, and household assignments in one secure workspace.</p>
-            <div class="login-note"><span class="note-mark">i</span><span>Access is limited to authorized association officers.</span></div>
-        </section>
+{% extends "base.html" %}
 
-        <section class="login-card">
-            <p class="eyebrow">WELCOME BACK</p>
-            <h2>Sign in to your account</h2>
-            <p class="muted login-description">Use your officer credentials to continue.</p>
+{% block title %}
+    Officer Login | HOA Management System
+{% endblock %}
 
-            {% if form.errors %}
-                <div class="alert error">Those credentials could not be verified. Please try again.</div>
+{% block content %}
+
+<div class="login-container">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <span>HOA</span>
+        </div>
+
+        <h1>HOA Management System</h1>
+
+        <p class="portal-label">OFFICER PORTAL</p>
+
+    </div>
+
+
+    <section class="login-card">
+
+        <h2>Welcome Back</h2>
+
+        <p class="description">
+            Sign in to access the association management system.
+        </p>
+
+        {% if form.errors %}
+
+            <div class="error-message">
+                Invalid login credentials or unauthorized account.
+                Please try again.
+            </div>
+
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label for="{{ form.username.id_for_label }}">
+                    Username
+                </label>
+
+                {{ form.username }}
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="{{ form.password.id_for_label }}">
+                    Password
+                </label>
+
+                {{ form.password }}
+
+            </div>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
             {% endif %}
 
-            <form method="post" action="{% url 'login' %}" class="login-form">
-                {% csrf_token %}
-                <div class="field-group">
-                    <label for="{{ form.username.id_for_label }}">Username</label>
-                    {{ form.username }}
-                </div>
-                <div class="field-group">
-                    <label for="{{ form.password.id_for_label }}">Password</label>
-                    {{ form.password }}
-                </div>
-                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-                <button type="submit" class="button button-primary login-submit">Sign in</button>
-            </form>
-            <p class="login-security">Keep your password private. Sign out when you finish.</p>
-        </section>
-        <footer class="login-footer">HOA Registry · Officer workspace</footer>
-    </main>
-</body>
-</html>
+            <button type="submit" class="login-button">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="security-notice">
+            Authorized personnel only.
+            Keep your credentials confidential.
+        </p>
+
+    </section>
+
+</div>
+
+{% endblock %}

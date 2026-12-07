@@ -1,40 +1,55 @@
 {% extends "base.html" %}
 
-{% block title %}Assign member | HOA Registry{% endblock %}
+{% block title %}Assign Member{% endblock %}
+{% block page_heading %}Property Assignment{% endblock %}
 
 {% block content %}
-    <header class="page-heading">
-        <div>
-            <p class="eyebrow">PROPERTY ASSIGNMENT</p>
-            <h1>Assign a member</h1>
-            <p class="muted">Block {{ property.block_number }} · Lot {{ property.lot_number }}</p>
-        </div>
-        <a href="{% url 'properties:detail' property.pk %}" class="button button-quiet">Back to property</a>
-    </header>
 
-    <section class="panel form-panel">
-        <p class="form-intro">Choose an active member and specify their relationship to this property.</p>
-        <form method="post" class="record-form">
+<div class="form-container">
+
+    <section class="management-card">
+
+        <h1>Assign Member to Property</h1>
+
+        <p>
+            Block {{ property.block_number }}
+            - Lot {{ property.lot_number }}
+        </p>
+
+        <form method="POST">
+
             {% csrf_token %}
-            {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors }}</div>{% endif %}
-            <div class="form-grid">
-                {% for field in form %}
-                    <div class="field-group {% if field.name == 'notes' %}field-wide{% endif %} {% if field.field.widget.input_type == 'checkbox' %}checkbox-group{% endif %}">
-                        {% if field.field.widget.input_type == 'checkbox' %}
-                            <label class="checkbox-label">{{ field }} <span>{{ field.label }}</span></label>
-                        {% else %}
-                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
-                            {{ field }}
-                        {% endif %}
-                        {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
-                        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
-                    </div>
-                {% endfor %}
-            </div>
-            <div class="form-actions">
-                <button type="submit" class="button button-primary">Create assignment</button>
-                <a href="{% url 'properties:detail' property.pk %}" class="button button-quiet">Cancel</a>
-            </div>
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="primary-button">
+                Assign Member
+            </button>
+
+            <a href="{% url 'properties:detail' property.pk %}" class="secondary-button">
+                Cancel
+            </a>
+
         </form>
+
     </section>
+
+</div>
+
 {% endblock %}

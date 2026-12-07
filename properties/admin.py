@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Property, MembershipAssignment
+from .models import Property, MembershipAssignment, Occupant
 
 
 @admin.register(Property)
@@ -44,4 +44,33 @@ class MembershipAssignmentAdmin(admin.ModelAdmin):
     list_filter = (
         'relationship',
         'is_primary_contact',
+    )
+
+@admin.register(Occupant)
+class OccupantAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'first_name',
+        'last_name',
+        'assignment',
+        'relationship_to_awardee',
+        'is_family_member',
+        'can_pay_dues',
+        'end_date',
+    )
+
+    search_fields = (
+        'first_name',
+        'last_name',
+        'contact_number',
+        'assignment__member__first_name',
+        'assignment__member__last_name',
+        'assignment__property__block_number',
+        'assignment__property__lot_number',
+    )
+
+    list_filter = (
+        'is_family_member',
+        'can_pay_dues',
+        'is_actual_occupant',
     )

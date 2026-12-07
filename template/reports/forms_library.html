@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Forms Library{% endblock %}
+
+{% block content %}
+
+<h1>Forms Library</h1>
+
+<p>
+    Download provisional HOA forms or generate printable copies
+    of existing system records.
+</p>
+
+<p>
+    <strong>Notice:</strong>
+    These documents are temporary templates and remain subject
+    to client validation and revision.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Form</th>
+            <th>Description</th>
+            <th>Available Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for form in forms %}
+
+        <tr>
+
+            <td>
+                <strong>{{ form.title }}</strong>
+            </td>
+
+            <td>
+                {{ form.description }}
+            </td>
+
+            <td>
+
+                <p>
+                    <a href="{% url 'reports:blank_form_pdf' form.slug %}">
+                        Download Blank PDF
+                    </a>
+                </p>
+
+                <p>
+                    <a href="{{ form.online_path }}">
+                        Open Online Form / Module
+                    </a>
+                </p>
+
+                <form
+                    method="GET"
+                    action="{% url 'reports:completed_form_pdf' form.slug %}"
+                >
+
+                    <label>
+                        Existing Record ID:
+                    </label>
+
+                    <input
+                        type="number"
+                        name="record_id"
+                        min="1"
+                        required
+                    >
+
+                    <button type="submit">
+                        Download Completed PDF
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="3">No forms are currently available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}

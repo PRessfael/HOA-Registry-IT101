@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Assessment Management{% endblock %}
+{% block page_heading %}Assessment Management{% endblock %}
+
+{% block content %}
+
+<div class="management-container">
+
+    <header class="page-header">
+
+        <div>
+            <h1>Assessments</h1>
+            <p>Total Records: {{ total_assessments }}</p>
+        </div>
+
+        <a href="{% url 'assessments:create' %}" class="primary-button">
+            + Create Assessment
+        </a>
+
+    </header>
+
+
+    <section class="management-card">
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search assessment..."
+            >
+
+            <select name="status">
+
+                <option value="">All Statuses</option>
+
+                {% for value, label in assessment_status_choices %}
+
+                    <option value="{{ value }}"
+                        {% if status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button class="secondary-button">Search</button>
+
+        </form>
+
+
+        <div class="table-wrapper">
+
+            <table class="member-table">
+
+                <thead>
+                    <tr>
+                        <th>Assessment ID</th>
+                        <th>Property</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for assessment in assessments %}
+
+                        <tr>
+
+                            <td>ASM-{{ assessment.pk|stringformat:"05d" }}</td>
+
+                            <td>
+                                B{{ assessment.property.block_number }}
+                                - L{{ assessment.property.lot_number }}
+                            </td>
+
+                            <td>{{ assessment.category.name }}</td>
+
+                            <td>₱{{ assessment.amount }}</td>
+
+                            <td>{{ assessment.due_date }}</td>
+
+                            <td>
+                                <span class="status-badge {{ assessment.status|lower }}">
+                                    {{ assessment.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{% url 'assessments:detail' assessment.pk %}">
+                                    View
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="7">No assessments found.</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+            {% if page_obj.has_next %}
+                <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

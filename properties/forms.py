@@ -15,12 +15,19 @@ class PropertyForm(forms.ModelForm):
             'lot_number',
             'address',
             'occupancy_status',
+            'title_status',
+            'title_date',
+            'structure_type',
+            'year_first_occupied',
+            'year_constructed',
+            'number_of_families',
             'notes',
         ]
 
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
             'notes': forms.Textarea(attrs={'rows': 3}),
+            'title_date': forms.DateInput(attrs= {'type': 'date', 'class': 'form-control'}),
         }
 
     def clean_block_number(self):

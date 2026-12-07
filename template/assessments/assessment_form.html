@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block page_heading %}{{ page_title }}{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <section class="management-card">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="description">
+            Create a Registration Fee or Monthly Dues assessment.
+            The assessment amount is taken from the active category rate.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="field-error">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="primary-button">
+                {{ button_text|default:"Submit for Verification" }}
+            </button>
+
+            <a href="{% url 'assessments:list' %}" class="secondary-button">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}

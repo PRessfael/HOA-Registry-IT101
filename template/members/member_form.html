@@ -1,37 +1,65 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page_title }} | HOA Registry{% endblock %}
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block page_heading %}{{ page_title }}{% endblock %}
 
 {% block content %}
-    <header class="page-heading">
-        <div>
-            <p class="eyebrow">DIRECTORY</p>
-            <h1>{{ page_title }}</h1>
-            <p class="muted">Enter the member's information below.</p>
-        </div>
-        <a href="{% url 'members:list' %}" class="button button-quiet">Back to members</a>
-    </header>
 
-    <section class="panel form-panel">
-        <form method="post" class="record-form">
+<div class="form-container">
+
+    <section class="management-card">
+
+        <h1>{{ page_title }}</h1>
+
+        <p class="description">
+            Enter or update the member's information.
+        </p>
+
+        <form method="POST">
+
             {% csrf_token %}
+
             {% if form.non_field_errors %}
-                <div class="alert error">{{ form.non_field_errors }}</div>
+                <div class="error-message">
+                    {{ form.non_field_errors }}
+                </div>
             {% endif %}
-            <div class="form-grid">
-                {% for field in form %}
-                    <div class="field-group {% if field.name == 'address' %}field-wide{% endif %}">
-                        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>
-                        {{ field }}
-                        {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
-                        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
-                    </div>
-                {% endfor %}
-            </div>
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="field-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
             <div class="form-actions">
-                <button type="submit" class="button button-primary">{{ button_text }}</button>
-                <a href="{% url 'members:list' %}" class="button button-quiet">Cancel</a>
+
+                <button type="submit" class="primary-button">
+                    {{ button_text }}
+                </button>
+
+                <a href="{% url 'members:list' %}" class="secondary-button">
+                    Cancel
+                </a>
+
             </div>
+
         </form>
+
     </section>
+
+</div>
+
 {% endblock %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Management{% endblock %}
+{% block page_heading %}Receipt Management{% endblock %}
+
+{% block content %}
+
+<div class="management-container">
+
+    <header class="page-header">
+
+        <div>
+            <h1>Receipt Records</h1>
+            <p>Total Receipts: {{ total_receipts }}</p>
+        </div>
+
+    </header>
+
+
+    <section class="management-card">
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search receipt number or payer..."
+            >
+
+            <select name="status">
+
+                <option value="">All Statuses</option>
+
+                {% for value, label in receipt_status_choices %}
+
+                    <option value="{{ value }}"
+                        {% if status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button class="secondary-button">Search</button>
+
+        </form>
+
+
+        <div class="table-wrapper">
+
+            <table class="member-table">
+
+                <thead>
+                    <tr>
+                        <th>Receipt Number</th>
+                        <th>Payer</th>
+                        <th>Property</th>
+                        <th>Amount</th>
+                        <th>Date Issued</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for receipt in receipts %}
+
+                        <tr>
+
+                            <td>{{ receipt.receipt_number }}</td>
+
+                            <td>{{ receipt.payer_name }}</td>
+
+                            <td>{{ receipt.property_description }}</td>
+
+                            <td>₱{{ receipt.amount }}</td>
+
+                            <td>{{ receipt.issue_date }}</td>
+
+                            <td>
+                                <span class="status-badge {{ receipt.status|lower }}">
+                                    {{ receipt.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'receipts:detail' receipt.receipt_number %}">
+                                    View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="7">No receipt records found.</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+            {% endif %}
+
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+
+            {% if page_obj.has_next %}
+                <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,92 +1,185 @@
 {% extends "base.html" %}
 
-{% block title %}Members | HOA Registry{% endblock %}
+{% block title %}Member Management{% endblock %}
+
+{% block page_heading %}Member Management{% endblock %}
 
 {% block content %}
-    <header class="page-heading">
+
+<div class="management-container">
+
+    <header class="page-header">
+
         <div>
-            <p class="eyebrow">DIRECTORY</p>
-            <h1>Members</h1>
-            <p class="muted">Manage registered homeowners and community members.</p>
+            <h1>Registered Members</h1>
+            <p>Total Members: {{ total_members }}</p>
         </div>
-        <a href="{% url 'members:create' %}" class="button button-primary">Add member</a>
+
+        <a href="{% url 'members:create' %}" class="primary-button">
+            + Add Member
+        </a>
+
     </header>
 
-    <section class="stats-row" aria-label="Member totals">
-        <div class="stat-card">
-            <span class="stat-label">All members</span>
-            <strong>{{ total_members }}</strong>
-        </div>
-        <div class="stat-card">
-            <span class="stat-label">{% if query %}Matching results{% else %}On this page{% endif %}</span>
-            <strong>{% if query %}{{ matching_members }}{% else %}{{ members|length }}{% endif %}</strong>
-        </div>
-    </section>
 
-    <section class="panel">
-        <div class="panel-heading">
-            <div>
-                <h2>Member directory</h2>
-                <p class="muted">Search by name, contact number, or email.</p>
-            </div>
-        </div>
+    <section class="management-card">
 
-        <form method="get" action="{% url 'members:list' %}" class="filter-form">
-            <label class="sr-only" for="member-search">Search members</label>
-            <input id="member-search" type="search" name="q" placeholder="Search members..." value="{{ query }}">
-            <button type="submit" class="button button-primary">Search</button>
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search name, contact, or email..."
+                value="{{ query }}"
+            >
+
+            <button type="submit" class="secondary-button">
+                Search
+            </button>
+
             {% if query %}
-                <a href="{% url 'members:list' %}" class="button button-quiet">Clear</a>
+                <a href="{% url 'members:list' %}" class="secondary-button">
+                    Clear
+                </a>
             {% endif %}
+
         </form>
 
-        <div class="table-scroll">
-            <table class="data-table">
+
+        <div class="table-wrapper">
+
+            <table class="member-table">
+
                 <thead>
                     <tr>
-                        <th>Member</th>
+                        <th>Member ID</th>
+                        <th>Name</th>
+                        <th>Assigned Property</th>
                         <th>Contact</th>
-                        <th>Email</th>
                         <th>Status</th>
-                        <th><span class="sr-only">Actions</span></th>
+                        <th>Action</th>
                     </tr>
                 </thead>
+
                 <tbody>
+
                     {% for member in members %}
+
                         <tr>
+
                             <td>
-                                <a class="table-primary-link" href="{% url 'members:detail' member.pk %}">
-                                    {{ member.first_name }} {% if member.middle_name %}{{ member.middle_name }} {% endif %}{{ member.last_name }}{% if member.suffix %} {{ member.suffix }}{% endif %}
-                                </a>
-                                <span class="table-secondary">MEM-{{ member.pk|stringformat:"05d" }}</span>
+                                MEM-{{ member.pk|stringformat:"05d" }}
                             </td>
-                            <td>{{ member.contact_number|default:"—" }}</td>
-                            <td>{{ member.email|default:"—" }}</td>
-                            <td><span class="status-pill {{ member.status|lower }}">{{ member.get_status_display }}</span></td>
-                            <td class="table-actions">
-                                <a href="{% url 'members:detail' member.pk %}">View</a>
-                                <a href="{% url 'members:update' member.pk %}">Edit</a>
+
+                            <td>
+                                <strong>
+                                    <a href="{% url 'members:detail' member.pk %}">
+                                    {{ member.first_name }}
+                                    {{ member.middle_name }}
+                                    {{ member.last_name }}
+                                    </a>
+                                    {{ member.suffix }}
+                                </strong>
+                            </td>
+
+                            <td>
+
+                                {% for assignment in member.active_property_assignments %}
+
+                                    <div class="property-reference">
+
+                                        <span>
+                                            Block {{ assignment.property.block_number }}
+                                            - Lot {{ assignment.property.lot_number }}
+                                        </span>
+
+                                        <small>
+                                            {{ assignment.get_relationship_display }}
+
+                                            {% if assignment.is_primary_contact %}
+                                                · Primary Contact
+                                            {% endif %}
+                                        </small>
+
+                                    </div>
+
+                                {% empty %}
+
+                                    <span class="muted-text">
+                                        No assigned property
+                                    </span>
+
+                                {% endfor %}
+
+                            </td>
+
+                            <td>
+                                {{ member.contact_number|default:"—" }}
+                            </td>
+
+                            <td>
+                                <span class="status-badge {{ member.status|lower }}">
+                                    {{ member.get_status_display }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'members:update' member.pk %}"
+                                    class="edit-link"
+                                >
+                                    Edit
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="empty-message">
+                                No member records found.
                             </td>
                         </tr>
-                    {% empty %}
-                        <tr><td colspan="5" class="empty-state">No members found. Try a different search or add a member.</td></tr>
+
                     {% endfor %}
+
                 </tbody>
+
             </table>
+
         </div>
 
-        {% if page_obj.paginator.num_pages > 1 %}
-            <nav class="pagination" aria-label="Member pages">
-                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-                <div>
-                    {% if page_obj.has_previous %}
-                        <a class="button button-quiet" href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>
-                    {% endif %}
-                    {% if page_obj.has_next %}
-                        <a class="button button-quiet" href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">Next</a>
-                    {% endif %}
-                </div>
-            </nav>
-        {% endif %}
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                    Previous
+                </a>
+
+            {% endif %}
+
+            <span>
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">
+                    Next
+                </a>
+
+            {% endif %}
+
+        </div>
+
     </section>
+
+</div>
+
 {% endblock %}

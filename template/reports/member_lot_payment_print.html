@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HOA Member and Payment Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 25px;
+            color: #222;
+        }
+
+        h1, h2 {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 7px;
+            text-align: left;
+        }
+
+        th {
+            background: #e8edf3;
+        }
+
+        .report-actions {
+            margin-bottom: 20px;
+        }
+
+        .filter-form {
+            margin-bottom: 20px;
+        }
+
+        @media print {
+            .report-actions,
+            .filter-form {
+                display: none;
+            }
+
+            body {
+                margin: 8mm;
+            }
+
+            table {
+                font-size: 9px;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="report-actions">
+        <button onclick="window.print()">Print Report</button>
+
+        <a href="{% url 'reports:member_lot_payment_pdf' %}?{{ request.GET.urlencode }}">
+            Download PDF
+        </a>
+
+        <a href="{% url 'reports:member_lot_payment_excel' %}?{{ request.GET.urlencode }}">
+            Download Excel
+        </a>
+    </div>
+
+    <h1>HOA Member, Property and Payment Register</h1>
+
+    <p>Internal administrative report</p>
+
+    <form method="GET" class="filter-form">
+
+        <label>Payment start date:</label>
+        <input
+            type="date"
+            name="start_date"
+            value="{{ request.GET.start_date }}"
+        >
+
+        <label>Payment end date:</label>
+        <input
+            type="date"
+            name="end_date"
+            value="{{ request.GET.end_date }}"
+        >
+
+        <button type="submit">Apply Filter</button>
+
+    </form>
+
+    <h2>1. Member and Lot Register</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Member ID</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Block</th>
+                <th>Lot</th>
+                <th>Relationship</th>
+                <th>Primary Contact</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in report.member_rows %}
+            <tr>
+                <td>{{ row.member_id }}</td>
+                <td>{{ row.member_name }}</td>
+                <td>{{ row.contact_number }}</td>
+                <td>{{ row.email }}</td>
+                <td>{{ row.member_status }}</td>
+                <td>{{ row.block_number }}</td>
+                <td>{{ row.lot_number }}</td>
+                <td>{{ row.relationship }}</td>
+                <td>{{ row.primary_contact }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="9">No member records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>2. Payment History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Receipt</th>
+                <th>Payer</th>
+                <th>Block</th>
+                <th>Lot</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Received By</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in report.payment_rows %}
+            <tr>
+                <td>{{ row.payment_date|date:"d M Y" }}</td>
+                <td>{{ row.receipt_number }}</td>
+                <td>{{ row.payer_name }}</td>
+                <td>{{ row.block_number }}</td>
+                <td>{{ row.lot_number }}</td>
+                <td>{{ row.payment_method }}</td>
+                <td>{{ row.reference_number }}</td>
+                <td>PHP {{ row.amount|floatformat:2 }}</td>
+                <td>{{ row.payment_status }}</td>
+                <td>{{ row.received_by }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="10">No payment records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,41 +1,56 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard | HOA Registry{% endblock %}
+{% block title %}
+    Dashboard | HOA Management System
+{% endblock %}
+
+{% block page_heading %}
+    Dashboard
+{% endblock %}
 
 {% block content %}
-    <section class="welcome-panel">
-        <div>
-            <p class="eyebrow">OVERVIEW</p>
-            <h1>Welcome back, {{ request.user.get_full_name|default:request.user.username }}</h1>
-            <p class="muted">Keep your community records organized from one place.</p>
-        </div>
-        <span class="welcome-badge">Officer workspace</span>
-    </section>
 
-    <section class="section-block">
-        <div class="section-heading">
-            <div>
-                <p class="eyebrow">YOUR WORKSPACE</p>
-                <h2>Manage records</h2>
-                <p class="muted">Choose an area to view and update.</p>
-            </div>
-        </div>
+<section class="dashboard-welcome">
 
-        <div class="overview-grid">
-            <a class="overview-card" href="{% url 'members:list' %}">
-                <span class="card-icon member-icon">M</span>
-                <span class="card-kicker">DIRECTORY</span>
-                <strong>Members</strong>
-                <span class="card-description">Review member profiles, contact details, and membership status.</span>
-                <span class="card-link">Open member directory <span aria-hidden="true">→</span></span>
-            </a>
-            <a class="overview-card" href="{% url 'properties:list' %}">
-                <span class="card-icon property-icon">P</span>
-                <span class="card-kicker">PROPERTY RECORDS</span>
-                <strong>Properties</strong>
-                <span class="card-description">Browse lots, check occupancy, and manage member assignments.</span>
-                <span class="card-link">Open properties <span aria-hidden="true">→</span></span>
-            </a>
-        </div>
-    </section>
+    <h1>
+        Welcome,
+        {{ request.user.get_full_name|default:request.user.username }}!
+    </h1>
+
+    <p>
+        Homeowners Association Management Portal.
+    </p>
+
+</section>
+
+
+<section class="dashboard-grid">
+
+    <a href="{% url 'members:list' %}" class="dashboard-card">
+        <h3>Member Management</h3>
+        <p>Manage homeowner records.</p>
+    </a>
+
+    <a href="{% url 'properties:list' %}" class="dashboard-card">
+        <h3>Property Management</h3>
+        <p>Manage block, lot, and occupancy information.</p>
+    </a>
+
+    <a href="{% url 'assessments:list' %}" class="dashboard-card">
+        <h3>Assessment Management</h3>
+        <p>Manage dues and assessment verification.</p>
+    </a>
+
+    <a href="{% url 'payments:list' %}" class="dashboard-card">
+        <h3>Payment Management</h3>
+        <p>Manage financial transactions.</p>
+    </a>
+
+    <a href="{% url 'receipts:list' %}" class="dashboard-card">
+        <h3>Receipt Management</h3>
+        <p>Retrieve payment receipts.</p>
+    </a>
+
+</section>
+
 {% endblock %}

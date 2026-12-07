@@ -1,0 +1,154 @@
+
+{% extends "base.html" %}
+
+{% block title %}Payment Details{% endblock %}
+{% block page_heading %}Payment Details{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <section class="management-card">
+
+        <h1>
+            PAY-{{ payment.pk|stringformat:"05d" }}
+        </h1>
+
+        <p>
+            Account / Awardee:
+            {{ payment.payer.first_name }}
+            {{ payment.payer.last_name }}
+        </p>
+
+        <p>
+            Paid By:
+            {{ payment.paid_by_name|default:payment.payer }}
+        </p>
+
+        <p>
+            Relationship:
+            {{ payment.paid_by_relationship|default:"Awardee" }}
+        </p>
+
+        <p>
+            Property: Block {{ payment.property.block_number }}
+            - Lot {{ payment.property.lot_number }}
+        </p>
+
+        <p>Amount: ₱{{ payment.amount }}</p>
+
+        <p>Payment Date: {{ payment.payment_date }}</p>
+
+        <p>
+            Payment Method:
+            {{ payment.get_payment_method_display }}
+        </p>
+
+        <p>
+            Reference Number:
+            {{ payment.reference_number|default:"N/A" }}
+        </p>
+
+        <p>Received By: {{ payment.received_by }}</p>
+
+        <p>Status: {{ payment.get_status_display }}</p>
+
+        <p>Notes: {{ payment.notes|default:"None" }}</p>
+
+        <hr>
+
+        <h2>Payment Allocations</h2>
+
+        <table class="member-table">
+
+            <thead>
+                <tr>
+                    <th>Assessment</th>
+                    <th>Category</th>
+                    <th>Allocated Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for allocation in allocations %}
+
+                    <tr>
+                        <td>
+                            ASM-{{ allocation.assessment.pk|stringformat:"05d" }}
+                        </td>
+
+                        <td>
+                            {{ allocation.assessment.category.name }}
+                        </td>
+
+                        <td>
+                            ₱{{ allocation.amount }}
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="3">
+                            No allocations.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% if receipt %}
+
+            <hr>
+
+            <h2>Associated Receipt</h2>
+
+            <p>
+                Receipt Number:
+                {{ receipt.receipt_number }}
+            </p>
+
+            <a href="{% url 'receipts:detail' receipt.receipt_number %}">
+                View Receipt
+            </a>
+
+        {% endif %}
+
+        {% if payment.status == 'VOID' %}
+
+            <hr>
+
+            <h3>Legacy Void Record</h3>
+
+            <p>
+                Void Reason:
+                {{ payment.void_reason|default:"Not recorded" }}
+            </p>
+
+            <p>
+                Voided By:
+                {{ payment.voided_by|default:"Not recorded" }}
+            </p>
+
+            <p>
+                Voided At:
+                {{ payment.voided_at|default:"Not recorded" }}
+            </p>
+
+        {% endif %}
+
+        <hr>
+
+        <a href="{% url 'payments:list' %}">
+            Back to Payments
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Receipt Details{% endblock %}
+{% block page_heading %}Receipt Details{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <section class="management-card">
+
+        <h1>Payment Receipt</h1>
+
+        <h2>{{ receipt.receipt_number }}</h2>
+
+        <p>Issue Date: {{ receipt.issue_date }}</p>
+
+        <hr>
+
+        <h3>Payer Information</h3>
+
+        <p>Payer: {{ receipt.payer_name }}</p>
+
+        <p>Property: {{ receipt.property_description }}</p>
+
+        <hr>
+
+        <h3>Payment Information</h3>
+
+        <p>Amount: ₱{{ receipt.amount }}</p>
+
+        <p>Payment Date: {{ receipt.payment_date }}</p>
+
+        <p>Method: {{ receipt.payment_method }}</p>
+
+        <p>
+            Reference Number:
+            {{ receipt.reference_number|default:"N/A" }}
+        </p>
+
+        <hr>
+
+        <h3>Receiving Information</h3>
+
+        <p>Received By: {{ receipt.received_by_name }}</p>
+
+        <p>Issued By: {{ receipt.issued_by_name }}</p>
+
+        <p>Status: {{ receipt.get_status_display }}</p>
+
+        {% if receipt.status == 'VOID' %}
+
+            <hr>
+
+            <h2>VOID RECEIPT</h2>
+
+            <p>Reason: {{ receipt.void_reason }}</p>
+
+            <p>Voided At: {{ receipt.voided_at }}</p>
+
+        {% endif %}
+
+        <hr>
+
+        <a href="{% url 'receipts:list' %}">
+            Back to Receipts
+        </a>
+
+    </section>
+
+</div>
+
+{% endblock %}

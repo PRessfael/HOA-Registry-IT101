@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <title>{{ report.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 25px;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 7px;
+            text-align: left;
+        }
+
+        th {
+            background: #e8edf3;
+        }
+
+        .actions,
+        .filter-form {
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            margin-top: 15px;
+        }
+
+        @media print {
+
+            .actions,
+            .filter-form {
+                display: none;
+            }
+
+            body {
+                margin: 8mm;
+            }
+
+            table {
+                font-size: 9px;
+            }
+
+            thead {
+                display: table-header-group;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="actions">
+
+        <button onclick="window.print()">
+            Print
+        </button>
+
+        <a href="{% url 'reports:additional_report_pdf' report.report_type %}?{{ request.GET.urlencode }}">
+            Download PDF
+        </a>
+
+        <a href="{% url 'reports:additional_report_excel' report.report_type %}?{{ request.GET.urlencode }}">
+            Download Excel
+        </a>
+
+    </div>
+
+    <h1>{{ report.title }}</h1>
+
+    <p>Internal HOA administrative report</p>
+
+    {% if report.date_filter %}
+
+    <form method="GET" class="filter-form">
+
+        <label>
+            {{ report.date_filter_label }} from:
+        </label>
+
+        <input
+            type="date"
+            name="start_date"
+            value="{{ request.GET.start_date }}"
+        >
+
+        <label>
+            To:
+        </label>
+
+        <input
+            type="date"
+            name="end_date"
+            value="{{ request.GET.end_date }}"
+        >
+
+        <button type="submit">
+            Apply Filter
+        </button>
+
+    </form>
+
+    {% endif %}
+
+    <div class="summary">
+
+        {% for item in report.summary %}
+
+            <p>
+                <strong>{{ item.label }}:</strong>
+                {{ item.value }}
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                {% for column in report.columns %}
+                    <th>{{ column.label }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for row in report.rows %}
+
+                <tr>
+
+                    {% for cell in row.cells %}
+                        <td>{{ cell|default_if_none:"" }}</td>
+                    {% endfor %}
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+                    <td colspan="{{ report.columns|length }}">
+                        No records found.
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>

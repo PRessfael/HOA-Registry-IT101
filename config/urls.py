@@ -21,7 +21,6 @@ from django.contrib.auth import views as auth_views
 from accounts import views
 from accounts.form import OfficerAuthenticationForm
 
-
 urlpatterns = [
 
     path(
@@ -34,31 +33,16 @@ urlpatterns = [
         name='login'
     ),
 
-    path(
-        'dashboard/',
-        views.dashboard,
-        name='dashboard'
-    ),
-
-    path(
-        'logout/',
-        auth_views.LogoutView.as_view(),
-        name='logout'
-    ),
-
-    path(
-        'members/',
-        include('members.urls')
-    ),
-
-    path(
-        'admin/',
-        admin.site.urls
-    ),
-
-    path(
-        'properties/',
-        include('properties.urls')
-    ),
+    path('dashboard/',views.dashboard,name='dashboard'),
+    path('logout/',auth_views.LogoutView.as_view(),name='logout'),
+    path('members/',include('members.urls')),
+    path('admin/',admin.site.urls),
+    path('properties/',include('properties.urls')),
+    path('assessments/',include('assessments.urls')),
+    path('payments/',include('payments.urls')),
+    path('receipts/',include('receipts.urls')),
+    path('reports/',include('reports.urls')),
+    path('api/', include('config.api_urls')),
+    
 
 ]

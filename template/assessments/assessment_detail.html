@@ -1,0 +1,180 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Assessment Details</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="management-page">
+
+    <main class="form-container">
+
+        <section class="management-card">
+
+            <h1>Assessment Details</h1>
+
+            {% if messages %}
+
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+
+            {% endif %}
+
+
+            <h2>
+                ASM-{{ assessment.pk|stringformat:"05d" }}
+            </h2>
+
+            <p>
+                Property:
+                Block {{ assessment.property.block_number }}
+                - Lot {{ assessment.property.lot_number }}
+            </p>
+
+            <p>
+                Category:
+                {{ assessment.category.name }}
+            </p>
+
+            <p>
+                Description:
+                {{ assessment.description }}
+            </p>
+
+            <p>
+                Assessment Amount:
+                ₱{{ assessment.amount }}
+            </p>
+
+            <p>
+                Total Paid: ₱{{ total_paid }}
+            </p>
+
+            <p>
+                Outstanding Balance: ₱{{ balance_due }}
+            </p>
+
+            <p>
+                Billing Period:
+                {{ assessment.period_start|default:"Not applicable" }}
+                -
+                {{ assessment.period_end|default:"Not applicable" }}
+            </p>
+
+            <p>
+                Due Date:
+                {{ assessment.due_date }}
+            </p>
+
+            <p>
+                Status:
+                {{ assessment.get_status_display }}
+            </p>
+
+            <p>
+                Created By:
+                {{ assessment.created_by|default:"Not recorded" }}
+            </p>
+
+            <p>
+                Verified / Reviewed By:
+                {{ assessment.verified_by|default:"Not reviewed" }}
+            </p>
+
+            <p>
+                Review Date:
+                {{ assessment.verified_at|default:"Not reviewed" }}
+            </p>
+
+            <p>
+                Verification Notes:
+                {{ assessment.verification_notes|default:"None" }}
+            </p>
+
+            <hr>
+
+
+            {% if assessment.status == 'PENDING' %}
+
+                <h3>Assessment Verification</h3>
+
+                <form
+                    method="POST"
+                    action="{% url 'assessments:verify' assessment.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <label>Verification Notes (Optional)</label>
+
+                    <textarea
+                        name="verification_notes"
+                        rows="3"
+                    ></textarea>
+
+                    <button type="submit" class="primary-button">
+                        Verify Assessment
+                    </button>
+
+                </form>
+
+
+                <hr>
+
+
+                <form
+                    method="POST"
+                    action="{% url 'assessments:reject' assessment.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <label>Reason for Rejection (Required)</label>
+
+                    <textarea
+                        name="verification_notes"
+                        rows="3"
+                        required
+                    ></textarea>
+
+                    <button type="submit">
+                        Reject Assessment
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+
+            {% if assessment.status == 'PENDING' or assessment.status == 'REJECTED' %}
+
+                <hr>
+
+                <a href="{% url 'assessments:update' assessment.pk %}">
+                    Edit Assessment
+                </a>
+
+            {% endif %}
+
+
+            <hr>
+
+            <a href="{% url 'assessments:list' %}">
+                Back to Assessments
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

@@ -1,65 +1,155 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}HOA Registry{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}HOA Management System{% endblock %}</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
 </head>
-<body class="app-shell">
-    <aside class="sidebar">
-        <a class="brand-lockup" href="{% url 'dashboard' %}">
-            <span class="brand-mark">H</span>
-            <span class="brand-copy">
-                <strong>HOA Registry</strong>
-                <small>OFFICER PORTAL</small>
-            </span>
-        </a>
 
-        <p class="nav-label">WORKSPACE</p>
-        <nav class="side-nav" aria-label="Main navigation">
-            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
-                <span class="nav-icon">D</span> Dashboard
-            </a>
-            <a href="{% url 'members:list' %}" class="{% if request.resolver_match.app_name == 'members' %}is-active{% endif %}" {% if request.resolver_match.app_name == 'members' %}aria-current="page"{% endif %}>
-                <span class="nav-icon">M</span> Members
-            </a>
-            <a href="{% url 'properties:list' %}" class="{% if request.resolver_match.app_name == 'properties' %}is-active{% endif %}" {% if request.resolver_match.app_name == 'properties' %}aria-current="page"{% endif %}>
-                <span class="nav-icon">P</span> Properties
-            </a>
-        </nav>
+<body>
 
-        <div class="sidebar-footer">
-            <div class="user-summary">
-                <span class="user-avatar">{{ request.user.username|slice:":1"|upper }}</span>
-                <span class="user-copy">
-                    <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
-                    <small>Officer</small>
-                </span>
+{% if request.user.is_authenticated and request.user.is_staff %}
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>HOA System</h2>
+                <span>Management Portal</span>
             </div>
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button class="logout-button" type="submit">Sign out</button>
-            </form>
-        </div>
-    </aside>
 
-    <main class="main-content">
-        <header class="topbar">
-            <span>Community management</span>
-            <span class="topbar-account">{{ request.user.get_full_name|default:request.user.username }}</span>
-        </header>
-        <div class="page-content">
-            {% if messages %}
-                <div class="message-stack" aria-live="polite">
-                    {% for message in messages %}
-                        <div class="alert {{ message.tags|default:'info' }}">{{ message }}</div>
-                    {% endfor %}
-                </div>
-            {% endif %}
-            {% block content %}{% endblock %}
+            <nav class="sidebar-navigation">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <a href="{% url 'members:list' %}">
+                    Members
+                </a>
+
+                <a href="{% url 'properties:list' %}">
+                    Properties
+                </a>
+
+                <a href="{% url 'assessments:list' %}">
+                    Assessments
+                </a>
+
+                <a href="{% url 'payments:list' %}">
+                    Payments
+                </a>
+
+                <a href="{% url 'receipts:list' %}">
+                    Receipts
+                </a>
+
+                <p class="nav-heading">SYSTEM</p>
+
+                <a href="{% url 'admin:index' %}">
+                    Administration
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </p>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="app-main">
+
+            <header class="topbar">
+
+                <h3>
+                    {% block page_heading %}
+                        HOA Management System
+                    {% endblock %}
+                </h3>
+
+                <span>
+                    {{ request.user.username }}
+                </span>
+
+            </header>
+
+            <main class="page-content">
+
+{% else %}
+
+    <!-- LOGIN / UNAUTHENTICATED LAYOUT -->
+    <main class="auth-layout">
+
+{% endif %}
+
+
+    <!-- SYSTEM MESSAGES -->
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="notification {{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+    {% endblock %}
+
+
+{% if request.user.is_authenticated and request.user.is_staff %}
+
+            </main>
+
+            <footer class="app-footer">
+                HOA Management System Prototype
+            </footer>
+
         </div>
+
+    </div>
+
+{% else %}
+
     </main>
+
+{% endif %}
+
+
+<script src="{% static 'js/main.js' %}"></script>
+
+{% block extra_js %}{% endblock %}
+
 </body>
 </html>

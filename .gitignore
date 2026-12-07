@@ -1,9 +1,39 @@
-.venv*/
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
 __pycache__/
 *.py[cod]
 
-.env*
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Databases and database backups
+db.sqlite3
 *.sqlite3
+*.sqlite3-*
 *.db
 
+# Uploaded/generated media
 media/
+staticfiles/
+
+# Logs
+*.log
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
