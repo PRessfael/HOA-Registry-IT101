@@ -534,6 +534,21 @@ h2 {
     min-width: 155px;
 }
 
+.filter-form select,
+.field-group select {
+    appearance: none;
+    padding-right: 34px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #74817d 50%),
+        linear-gradient(135deg, #74817d 50%, transparent 50%);
+    background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%;
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+    cursor: pointer;
+}
+
 .table-scroll {
     overflow-x: auto;
 }
@@ -708,6 +723,7 @@ h2 {
 
 .field-group textarea {
     min-height: 91px;
+    max-width: 100%;
     resize: vertical;
 }
 

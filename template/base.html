@@ -19,13 +19,13 @@
 
         <p class="nav-label">WORKSPACE</p>
         <nav class="side-nav" aria-label="Main navigation">
-            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}">
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
                 <span class="nav-icon">D</span> Dashboard
             </a>
-            <a href="{% url 'members:list' %}" class="{% if request.resolver_match.app_name == 'members' %}is-active{% endif %}">
+            <a href="{% url 'members:list' %}" class="{% if request.resolver_match.app_name == 'members' %}is-active{% endif %}" {% if request.resolver_match.app_name == 'members' %}aria-current="page"{% endif %}>
                 <span class="nav-icon">M</span> Members
             </a>
-            <a href="{% url 'properties:list' %}" class="{% if request.resolver_match.app_name == 'properties' %}is-active{% endif %}">
+            <a href="{% url 'properties:list' %}" class="{% if request.resolver_match.app_name == 'properties' %}is-active{% endif %}" {% if request.resolver_match.app_name == 'properties' %}aria-current="page"{% endif %}>
                 <span class="nav-icon">P</span> Properties
             </a>
         </nav>
