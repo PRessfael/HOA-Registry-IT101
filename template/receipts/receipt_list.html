@@ -28,7 +28,7 @@
                 placeholder="Search receipt number or payer..."
             >
 
-            <select name="status">
+            <select name="status" class="form-control">
 
                 <option value="">All Statuses</option>
 
@@ -54,13 +54,13 @@
 
                 <thead>
                     <tr>
-                        <th>Receipt Number</th>
-                        <th>Payer</th>
-                        <th>Property</th>
-                        <th>Amount</th>
-                        <th>Date Issued</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th scope="col">Receipt Number</th>
+                        <th scope="col">Payer</th>
+                        <th scope="col">Property</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Date Issued</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
                     </tr>
                 </thead>
 
@@ -111,7 +111,8 @@
         </div>
 
 
-        <div class="pagination">
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Receipt pages">
 
             {% if page_obj.has_previous %}
                 <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}">
@@ -127,7 +128,8 @@
                 </a>
             {% endif %}
 
-        </div>
+        </nav>
+        {% endif %}
 
     </section>
 

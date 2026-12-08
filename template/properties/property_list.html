@@ -32,7 +32,7 @@
                 placeholder="Search block or lot..."
             >
 
-            <select name="status">
+            <select name="status" class="form-control">
 
                 <option value="">All Occupancy Statuses</option>
 
@@ -59,11 +59,11 @@
 
                 <thead>
                     <tr>
-                        <th>Property ID</th>
-                        <th>Block</th>
-                        <th>Lot</th>
-                        <th>Occupancy</th>
-                        <th>Action</th>
+                        <th scope="col">Property ID</th>
+                        <th scope="col">Block</th>
+                        <th scope="col">Lot</th>
+                        <th scope="col">Occupancy</th>
+                        <th scope="col">Action</th>
                     </tr>
                 </thead>
 
@@ -108,7 +108,8 @@
         </div>
 
 
-        <div class="pagination">
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Property pages">
 
             {% if page_obj.has_previous %}
                 <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}">
@@ -126,7 +127,8 @@
                 </a>
             {% endif %}
 
-        </div>
+        </nav>
+        {% endif %}
 
     </section>
 

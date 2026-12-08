@@ -11,6 +11,16 @@
             color: #222;
         }
 
+        a {
+            color: #263746;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #315d7b;
+            text-decoration: underline;
+        }
+
         h1, h2 {
             margin-bottom: 8px;
         }
@@ -34,6 +44,32 @@
 
         .report-actions {
             margin-bottom: 20px;
+        }
+
+        .report-actions,
+        .filter-form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-button {
+            display: inline-block;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 6px;
+            background: #142d42;
+            color: white;
+            font: bold 13px Arial, sans-serif;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .report-button:hover {
+            background: #244a67;
+            color: white;
+            text-decoration: none;
         }
 
         .filter-form {
@@ -73,13 +109,13 @@
 <body>
 
     <div class="report-actions">
-        <button onclick="window.print()">Print Report</button>
+        <button class="report-button" onclick="window.print()">Print Report</button>
 
-        <a href="{% url 'reports:member_lot_payment_pdf' %}?{{ request.GET.urlencode }}">
+        <a class="report-button" href="{% url 'reports:member_lot_payment_pdf' %}?{{ request.GET.urlencode }}">
             Download PDF
         </a>
 
-        <a href="{% url 'reports:member_lot_payment_excel' %}?{{ request.GET.urlencode }}">
+        <a class="report-button" href="{% url 'reports:member_lot_payment_excel' %}?{{ request.GET.urlencode }}">
             Download Excel
         </a>
     </div>
@@ -104,7 +140,7 @@
             value="{{ request.GET.end_date }}"
         >
 
-        <button type="submit">Apply Filter</button>
+        <button class="report-button" type="submit">Apply Filter</button>
 
     </form>
 
@@ -113,15 +149,15 @@
     <table>
         <thead>
             <tr>
-                <th>Member ID</th>
-                <th>Name</th>
-                <th>Contact</th>
-                <th>Email</th>
-                <th>Status</th>
-                <th>Block</th>
-                <th>Lot</th>
-                <th>Relationship</th>
-                <th>Primary Contact</th>
+                <th scope="col">Member ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Contact</th>
+                <th scope="col">Email</th>
+                <th scope="col">Status</th>
+                <th scope="col">Block</th>
+                <th scope="col">Lot</th>
+                <th scope="col">Relationship</th>
+                <th scope="col">Primary Contact</th>
             </tr>
         </thead>
 
@@ -151,16 +187,16 @@
     <table>
         <thead>
             <tr>
-                <th>Date</th>
-                <th>Receipt</th>
-                <th>Payer</th>
-                <th>Block</th>
-                <th>Lot</th>
-                <th>Method</th>
-                <th>Reference</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Received By</th>
+                <th scope="col">Date</th>
+                <th scope="col">Receipt</th>
+                <th scope="col">Payer</th>
+                <th scope="col">Block</th>
+                <th scope="col">Lot</th>
+                <th scope="col">Method</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Status</th>
+                <th scope="col">Received By</th>
             </tr>
         </thead>
 

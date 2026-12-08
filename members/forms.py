@@ -20,7 +20,8 @@ class MemberForm(forms.ModelForm):
 
         widgets = {
             'address': forms.Textarea(attrs={
-                'rows': 3
+                'rows': 3,
+                'class': 'form-control',
             }),
         }
 

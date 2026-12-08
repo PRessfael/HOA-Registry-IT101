@@ -17,14 +17,15 @@
     to client validation and revision.
 </p>
 
-<table>
-    <thead>
-        <tr>
-            <th>Form</th>
-            <th>Description</th>
-            <th>Available Actions</th>
-        </tr>
-    </thead>
+<div class="table-wrapper">
+    <table class="member-table">
+        <thead>
+            <tr>
+                <th scope="col">Form</th>
+                <th scope="col">Description</th>
+                <th scope="col">Available Actions</th>
+            </tr>
+        </thead>
 
     <tbody>
 
@@ -43,13 +44,13 @@
             <td>
 
                 <p>
-                    <a href="{% url 'reports:blank_form_pdf' form.slug %}">
+                    <a href="{% url 'reports:blank_form_pdf' form.slug %}" class="primary-button">
                         Download Blank PDF
                     </a>
                 </p>
 
                 <p>
-                    <a href="{{ form.online_path }}">
+                    <a href="{{ form.online_path }}" class="secondary-button">
                         Open Online Form / Module
                     </a>
                 </p>
@@ -70,7 +71,7 @@
                         required
                     >
 
-                    <button type="submit">
+                    <button type="submit" class="primary-button">
                         Download Completed PDF
                     </button>
 
@@ -89,6 +90,7 @@
         {% endfor %}
 
     </tbody>
-</table>
+    </table>
+</div>
 
 {% endblock %}

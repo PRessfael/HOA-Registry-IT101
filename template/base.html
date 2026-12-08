@@ -9,7 +9,7 @@
 
     <title>{% block title %}HOA Management System{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=8">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -24,43 +24,64 @@
         <aside class="sidebar">
 
             <div class="sidebar-brand">
-                <h2>HOA System</h2>
-                <span>Management Portal</span>
+                <img
+                    src="{% static 'image/logo.jpg' %}"
+                    alt="Pinamanculan Subdivision Homeowners Association"
+                    class="sidebar-logo"
+                >
+                <div class="sidebar-brand-copy">
+                    <h2>HOA System</h2>
+                    <span>Management Portal</span>
+                </div>
             </div>
 
             <nav class="sidebar-navigation">
 
                 <p class="nav-heading">MAIN MENU</p>
 
-                <a href="{% url 'dashboard' %}">
+                <a href="{% url 'dashboard' %}"
+                   class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+                   {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>
                     Dashboard
                 </a>
 
                 <p class="nav-heading">MANAGEMENT</p>
 
-                <a href="{% url 'members:list' %}">
+                <a href="{% url 'members:list' %}"
+                   class="{% if request.resolver_match.app_name == 'members' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'members' %}aria-current="page"{% endif %}>
                     Members
                 </a>
 
-                <a href="{% url 'properties:list' %}">
+                <a href="{% url 'properties:list' %}"
+                   class="{% if request.resolver_match.app_name == 'properties' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'properties' %}aria-current="page"{% endif %}>
                     Properties
                 </a>
 
-                <a href="{% url 'assessments:list' %}">
+                <a href="{% url 'assessments:list' %}"
+                   class="{% if request.resolver_match.app_name == 'assessments' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'assessments' %}aria-current="page"{% endif %}>
                     Assessments
                 </a>
 
-                <a href="{% url 'payments:list' %}">
+                <a href="{% url 'payments:list' %}"
+                   class="{% if request.resolver_match.app_name == 'payments' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'payments' %}aria-current="page"{% endif %}>
                     Payments
                 </a>
 
-                <a href="{% url 'receipts:list' %}">
+                <a href="{% url 'receipts:list' %}"
+                   class="{% if request.resolver_match.app_name == 'receipts' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'receipts' %}aria-current="page"{% endif %}>
                     Receipts
                 </a>
 
                 <p class="nav-heading">SYSTEM</p>
 
-                <a href="{% url 'admin:index' %}">
+                <a href="{% url 'admin:index' %}"
+                   class="{% if request.resolver_match.app_name == 'admin' %}active{% endif %}"
+                   {% if request.resolver_match.app_name == 'admin' %}aria-current="page"{% endif %}>
                     Administration
                 </a>
 
@@ -146,8 +167,6 @@
 
 {% endif %}
 
-
-<script src="{% static 'js/main.js' %}"></script>
 
 {% block extra_js %}{% endblock %}
 

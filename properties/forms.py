@@ -30,6 +30,14 @@ class PropertyForm(forms.ModelForm):
             'title_date': forms.DateInput(attrs= {'type': 'date', 'class': 'form-control'}),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': 'form-control'
+            })
+
     def clean_block_number(self):
 
         block = self.cleaned_data['block_number'].strip()
@@ -75,6 +83,11 @@ class MembershipAssignmentForm(forms.ModelForm):
         self.fields['member'].queryset = Member.objects.filter(
             status='ACTIVE'
         ).order_by('last_name', 'first_name')
+
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': 'form-control'
+            })
 
 
     def clean(self):

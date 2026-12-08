@@ -8,7 +8,7 @@
 
 <div class="form-container">
 
-    <section class="management-card">
+    <section class="management-card detail-card">
 
         <h1>
             PAY-{{ payment.pk|stringformat:"05d" }}
@@ -59,13 +59,14 @@
 
         <h2>Payment Allocations</h2>
 
-        <table class="member-table">
+        <div class="table-wrapper">
+            <table class="member-table">
 
             <thead>
                 <tr>
-                    <th>Assessment</th>
-                    <th>Category</th>
-                    <th>Allocated Amount</th>
+                    <th scope="col">Assessment</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Allocated Amount</th>
                 </tr>
             </thead>
 
@@ -99,7 +100,8 @@
 
             </tbody>
 
-        </table>
+            </table>
+        </div>
 
         {% if receipt %}
 
@@ -112,7 +114,7 @@
                 {{ receipt.receipt_number }}
             </p>
 
-            <a href="{% url 'receipts:detail' receipt.receipt_number %}">
+            <a href="{% url 'receipts:detail' receipt.receipt_number %}" class="secondary-button">
                 View Receipt
             </a>
 
@@ -143,7 +145,7 @@
 
         <hr>
 
-        <a href="{% url 'payments:list' %}">
+        <a href="{% url 'payments:list' %}" class="secondary-button">
             Back to Payments
         </a>
 

@@ -52,12 +52,12 @@
 
                 <thead>
                     <tr>
-                        <th>Member ID</th>
-                        <th>Name</th>
-                        <th>Assigned Property</th>
-                        <th>Contact</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th scope="col">Member ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Assigned Property</th>
+                        <th scope="col">Contact</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
                     </tr>
                 </thead>
 
@@ -153,7 +153,8 @@
         </div>
 
 
-        <div class="pagination">
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Member pages">
 
             {% if page_obj.has_previous %}
 
@@ -176,7 +177,8 @@
 
             {% endif %}
 
-        </div>
+        </nav>
+        {% endif %}
 
     </section>
 

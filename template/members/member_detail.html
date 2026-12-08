@@ -8,7 +8,7 @@
 
 <div class="management-container">
 
-    <section class="management-card">
+    <section class="management-card detail-card">
 
         <header class="page-header">
 
@@ -47,14 +47,15 @@
 
         <h2>Active Property Assignments</h2>
 
-        <table class="member-table">
+        <div class="table-wrapper">
+            <table class="member-table">
 
             <thead>
                 <tr>
-                    <th>Property</th>
-                    <th>Relationship</th>
-                    <th>Primary Contact</th>
-                    <th>Start Date</th>
+                    <th scope="col">Property</th>
+                    <th scope="col">Relationship</th>
+                    <th scope="col">Primary Contact</th>
+                    <th scope="col">Start Date</th>
                 </tr>
             </thead>
 
@@ -89,21 +90,23 @@
 
             </tbody>
 
-        </table>
+            </table>
+        </div>
 
 
         <hr>
 
         <h2>Previous Assignments</h2>
 
-        <table class="member-table">
+        <div class="table-wrapper">
+            <table class="member-table">
 
             <thead>
                 <tr>
-                    <th>Property</th>
-                    <th>Relationship</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
+                    <th scope="col">Property</th>
+                    <th scope="col">Relationship</th>
+                    <th scope="col">Start Date</th>
+                    <th scope="col">End Date</th>
                 </tr>
             </thead>
 
@@ -136,10 +139,11 @@
 
             </tbody>
 
-        </table>
+            </table>
+        </div>
 
         <p>
-            <a href="{% url 'members:list' %}">Back to Members</a>
+            <a href="{% url 'members:list' %}" class="secondary-button">Back to Members</a>
         </p>
 
     </section>

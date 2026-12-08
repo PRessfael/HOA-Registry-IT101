@@ -32,7 +32,7 @@
                 placeholder="Search assessment..."
             >
 
-            <select name="status">
+            <select name="status" class="form-control">
 
                 <option value="">All Statuses</option>
 
@@ -58,13 +58,13 @@
 
                 <thead>
                     <tr>
-                        <th>Assessment ID</th>
-                        <th>Property</th>
-                        <th>Category</th>
-                        <th>Amount</th>
-                        <th>Due Date</th>
-                        <th>Status</th>
-                        <th>Action</th>
+                        <th scope="col">Assessment ID</th>
+                        <th scope="col">Property</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Due Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Action</th>
                     </tr>
                 </thead>
 
@@ -116,7 +116,8 @@
         </div>
 
 
-        <div class="pagination">
+        {% if page_obj.paginator.num_pages > 1 %}
+        <nav class="pagination" aria-label="Assessment pages">
 
             {% if page_obj.has_previous %}
                 <a href="?q={{ query|urlencode }}&status={{ status|urlencode }}&page={{ page_obj.previous_page_number }}">
@@ -132,7 +133,8 @@
                 </a>
             {% endif %}
 
-        </div>
+        </nav>
+        {% endif %}
 
     </section>
 
